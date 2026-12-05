@@ -60,6 +60,7 @@ export async function GET(request: Request) {
     const { subject, html } = buildConfirmationEmail(booking);
     const { error: sendError } = await resend.emails.send({
       from: fromAddress,
+      replyTo: process.env.REPLY_TO_EMAIL ?? "reservation@weareiberico.com",
       to: booking.email,
       subject,
       html,

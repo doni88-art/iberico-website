@@ -40,6 +40,7 @@ async function sendConfirmationNow(
     const { subject, html } = buildConfirmationEmail(booking);
     const { error: sendError } = await resend.emails.send({
       from: fromAddress,
+      replyTo: process.env.REPLY_TO_EMAIL ?? "reservation@weareiberico.com",
       to: booking.email as string,
       subject,
       html,
