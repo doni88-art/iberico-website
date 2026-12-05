@@ -93,6 +93,7 @@ function reconcileTime(next: FormState): FormState {
 const REQUIRED_FIELDS: (keyof FormState)[] = [
   "name",
   "phone",
+  "email",
   "date",
   "time",
   "location",
@@ -150,7 +151,7 @@ export function Reservation() {
     for (const field of REQUIRED_FIELDS) {
       if (!form[field].trim()) e[field] = t.reservation.required;
     }
-    if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       e.email = t.reservation.required;
     }
     return e;
@@ -394,12 +395,13 @@ export function Reservation() {
                   />
                 </Field>
 
-                <Field label={t.reservation.email} name="email" error={showError("email")}>
+                <Field label={t.reservation.email} name="email" required error={showError("email")}>
                   <input
                     id="email"
                     name="email"
                     type="email"
                     autoComplete="email"
+                    required
                     className={inputClass(!!showError("email"))}
                     {...field("email")}
                   />

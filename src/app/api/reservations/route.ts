@@ -22,6 +22,7 @@ type ReservationPayload = {
 const REQUIRED: (keyof ReservationPayload)[] = [
   "name",
   "phone",
+  "email",
   "date",
   "time",
   "location",
@@ -82,6 +83,10 @@ export async function POST(request: Request) {
     }
   }
 
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(body.email).trim())) {
+    return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+  }
+
   const channel = body.channel === "zalo" ? "zalo" : "whatsapp";
   const lang = ["en", "vi", "es"].includes(body.lang ?? "") ? body.lang : "en";
   const partySize = Number(body.guests) > 0 ? Number(body.guests) : 2;
@@ -102,7 +107,7 @@ export async function POST(request: Request) {
       .insert({
         name: body.name,
         phone: body.phone,
-        email: body.email || null,
+        email: String(body.email).trim(),
         party_size: partySize,
         booking_date: body.date,
         booking_time: body.time,
