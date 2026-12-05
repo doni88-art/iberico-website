@@ -7,9 +7,9 @@ import { X } from "lucide-react";
 import { useLanguage, type Lang } from "@/lib/i18n";
 import { ShimmerButton } from "./ShimmerButton";
 
-// Seasonal greeting + Christmas menu. Shown until the end of 1 Jan 2027
+// Seasonal greeting + Christmas menu. Shown until the end of 27 Dec 2026
 // (Vietnam time), once per visitor per day. `?christmas` forces it.
-const SHOW_UNTIL = new Date("2027-01-02T00:00:00+07:00").getTime();
+const SHOW_UNTIL = new Date("2026-12-28T00:00:00+07:00").getTime();
 const SEEN_KEY = "iberico:christmas-seen";
 const SEEN_EVERY_MS = 24 * 60 * 60 * 1000;
 
