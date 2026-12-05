@@ -50,7 +50,7 @@ export async function GET(request: Request) {
   }
 
   const resend = new Resend(resendKey);
-  const fromAddress = process.env.RESEND_FROM ?? "IBÉRICO <onboarding@resend.dev>";
+  const fromAddress = process.env.RESERVATIONS_FROM ?? "IBÉRICO Reservations <reservation@weareiberico.com>";
 
   let sent = 0;
   const failures: string[] = [];

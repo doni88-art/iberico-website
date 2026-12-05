@@ -36,7 +36,7 @@ async function sendConfirmationNow(
 
   try {
     const resend = new Resend(resendKey);
-    const fromAddress = process.env.RESEND_FROM ?? "IBÉRICO <onboarding@resend.dev>";
+    const fromAddress = process.env.RESERVATIONS_FROM ?? "IBÉRICO Reservations <reservation@weareiberico.com>";
     const { subject, html } = buildConfirmationEmail(booking);
     const { error: sendError } = await resend.emails.send({
       from: fromAddress,
