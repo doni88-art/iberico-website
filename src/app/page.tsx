@@ -10,6 +10,7 @@ import { Careers } from "@/components/Careers";
 import { Reservation } from "@/components/Reservation";
 import { Footer } from "@/components/Footer";
 import { EventPopup } from "@/components/EventPopup";
+import { ChristmasPopup } from "@/components/ChristmasPopup";
 
 export default function Home() {
   return (
@@ -28,6 +29,7 @@ export default function Home() {
       </main>
       <Footer />
       <EventPopup />
+      <ChristmasPopup />
     </>
   );
 }
